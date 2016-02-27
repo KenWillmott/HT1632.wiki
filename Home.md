@@ -43,7 +43,19 @@ turn off a pixel at location x,y
 ## void writePixel(uint8_t x, uint8_t y, uint8_t val)
 write a binary value to location x,y
 ## void writeChar(byte pos, byte val, byte cols)
-raw character write allows fine control of X position by column and number of columns to write
+Raw character write allows fine control of X position by column and number of columns to write.
 ## void printChar(byte pos, byte val)
-print a character to one of the four line positions
-
+Print a character to one of the four line positions
+## void printString(const char* str)
+Print a standard null terminated C string to the display. Calls render().
+## void setDisplayColumn(byte pos, byte val)
+Set the column at <position> to <8 bit value>. Low bits are at the top, high bits at the bottom.
+## void printNum(long val, byte base)
+Print the number given by <value>, right justified. Print a minus sign if the number is negative. Numeric base given by <base>, but bases over 10 are not yet supported. Calls render().
+## void fill()
+Turn all pixels on.
+## void clear()
+Turn all pixels off.
+## void render()
+Draw the contents of memory buffer. Low level graphics operations don't write directly to the screen, but to a buffer. render() must be called to display the buffer.
+***
