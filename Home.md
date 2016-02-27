@@ -2,9 +2,9 @@ Welcome to the HT1632 wiki!
 
 The primary purpose of this library is to solve a problem with libraries that work with some other HT1632 based displays. The problem is that the LED modules on the JY-MCU PRO 3208 are physically rotated 90 degrees clockwise with respect to the internal format of the HT1632 internal RAM buffer.
 
-The library on which this was based, included highly optimized routines for scrolling and so on, that would need to be re-written from scratch due to the rotation. It also lacked simple set and clear pixel functions. So it was only possible to keep the very basic HT1632 control functions from it.
-
 It provides basic pixel setting methods, as well as text and numeric display. A simplified approach has been taken, both to speed development, and also because the limited number of pixels makes more advanced graphics functions less useful.
+
+The library on which this was based, included highly optimized routines for scrolling and so on, that would need to be re-written from scratch due to the rotation. It also lacked simple set and clear pixel functions. So it was only possible to keep the very basic HT1632 control functions from it.
 
 Hardware:
 
