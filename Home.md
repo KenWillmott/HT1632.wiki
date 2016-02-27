@@ -36,6 +36,9 @@ convenient because they are all on the ICSP connector of the UNO.
 Note that most of the graphics commands only modify the buffer, and there is no effect on the display until the render() method is called. This is done to minimize the number of memory-to-display transfers, which are relatively slow. In future, it might be possible to address 4 bits at one time in the display, but the weird orientation of the LED modules makes that difficult, thus it is a work in progress.
 
 The orientation of pixels is an X,Y matrix where 0,0 are the upper leftmost pixel coordinates, and 31,7 are the lower rightmost pixel coordinates.
+
+The format of the memory buffer is a series of bytes corresponding to one byte per column, where the leftmost column is byte 0. The low bit is at the top and the high bit at the bottom of the display matrix. This is only important to know if you are using bit blitting or custom character sets.
+
 ***
 ## void begin(uint8_t CS, uint8_t WR, uint8_t DATA)
 initialize the display using 3 control pins. These correspond to the CS, WR, and DATA pins of the HT1632 that appear as MOSI, MISO and SCK on the ICSP connector of the JY-MCU module.
