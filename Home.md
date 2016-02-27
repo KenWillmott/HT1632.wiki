@@ -40,7 +40,7 @@ The orientation of pixels is an X,Y matrix where 0,0 are the upper leftmost pixe
 ## void begin(uint8_t CS, uint8_t WR, uint8_t DATA)
 initialize the display using 3 control pins. These correspond to the CS, WR, and DATA pins of the HT1632 that appear as MOSI, MISO and SCK on the ICSP connector of the JY-MCU module.
 ## void render()
-Draw the contents of memory buffer. Low level graphics operations don't write directly to the screen, but to a buffer. render() must be called to display the buffer.
+Draw the contents of memory buffer. Low level graphics operations don't write directly to the screen, but to a buffer. render() must be called to display the buffer. There are two exceptions to this, printString() and printNum().
 ## void fill()
 Turn all pixels on.
 ## void clear()
