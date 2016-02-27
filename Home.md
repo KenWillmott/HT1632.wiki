@@ -33,7 +33,7 @@ convenient because they are all on the ICSP connector of the UNO.
 
 ***
 ## void begin(uint8_t CS, uint8_t WR, uint8_t DATA)
-initialize the display using 3 control pins. These correspond to the CS, WR, and DATA pins of the HT1632 that appear on the ICSP connector of the JY-MCU module.
+initialize the display using 3 control pins. These correspond to the CS, WR, and DATA pins of the HT1632 that appear as MOSI, MISO and SCK on the ICSP connector of the JY-MCU module.
 ## void drawImage(*source_image, width, height, x, y, offset)
 bit blit from memory to the display
 ## void setPixel(uint8_t x, uint8_t y)
