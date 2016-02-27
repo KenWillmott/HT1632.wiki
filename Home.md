@@ -2,6 +2,8 @@ Welcome to the HT1632 wiki!
 
 The primary purpose of this library is to solve a problem with libraries that work with some other HT1632 based displays. The problem is that the LED modules on the JY-MCU PRO 3208 are physically rotated 90 degrees clockwise with respect to the internal format of the HT1632 internal RAM buffer.
 
+The library on which this was based, included highly optimized routines for scrolling and so on, that would need to be re-written from scratch due to the rotation. It also lacked simple set and clear pixel functions. So it was only possible to keep the very basic HT1632 control functions from it.
+
 It provides basic pixel setting methods, as well as text and numeric display. A simplified approach has been taken, both to speed development, and also because the limited number of pixels makes more advanced graphics functions less useful.
 
 Hardware:
@@ -30,8 +32,10 @@ on the Arduino. Example: CS=D7, WR=D8, DATA=D6 are
 convenient because they are all on the ICSP connector of the UNO.
 ***
 # Class Methods:
-
 ***
+Note that most of the graphics commands only modify the buffer, and there is no effect on the display until the render() method is called. This is done to minimize the number of memory-to-display transfers, which are relatively slow. In future, it might be possible to address 4 bits at one time in the display, but the weird orientation of the LED modules makes that difficult, thus it is a work in progress.
+***
+
 ## void begin(uint8_t CS, uint8_t WR, uint8_t DATA)
 initialize the display using 3 control pins. These correspond to the CS, WR, and DATA pins of the HT1632 that appear as MOSI, MISO and SCK on the ICSP connector of the JY-MCU module.
 ## void drawImage(*source_image, width, height, x, y, offset)
