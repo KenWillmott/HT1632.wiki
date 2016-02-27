@@ -34,12 +34,17 @@ convenient because they are all on the ICSP connector of the UNO.
 # Class Methods:
 ***
 Note that most of the graphics commands only modify the buffer, and there is no effect on the display until the render() method is called. This is done to minimize the number of memory-to-display transfers, which are relatively slow. In future, it might be possible to address 4 bits at one time in the display, but the weird orientation of the LED modules makes that difficult, thus it is a work in progress.
-***
 
+The orientation of pixels is an X,Y matrix where 0,0 are the upper leftmost pixel coordinates, and 31,7 are the lower rightmost pixel coordinates.
+***
 ## void begin(uint8_t CS, uint8_t WR, uint8_t DATA)
 initialize the display using 3 control pins. These correspond to the CS, WR, and DATA pins of the HT1632 that appear as MOSI, MISO and SCK on the ICSP connector of the JY-MCU module.
-## void drawImage(*source_image, width, height, x, y, offset)
-bit blit from memory to the display
+## void render()
+Draw the contents of memory buffer. Low level graphics operations don't write directly to the screen, but to a buffer. render() must be called to display the buffer.
+## void fill()
+Turn all pixels on.
+## void clear()
+Turn all pixels off.
 ## void setPixel(uint8_t x, uint8_t y)
 turn on a pixel at location x,y
 ## void clearPixel(uint8_t x, uint8_t y)
@@ -52,14 +57,11 @@ Raw character write allows fine control of X position by column and number of co
 Print a character to one of the four line positions
 ## void printString(const char* str)
 Print a standard null terminated C string to the display. Calls render().
-## void setDisplayColumn(byte pos, byte val)
-Set the column at <position> to <8 bit value>. Low bits are at the top, high bits at the bottom.
 ## void printNum(long val, byte base)
 Print the number given by <value>, right justified. Print a minus sign if the number is negative. Numeric base given by <base>, but bases over 10 are not yet supported. Calls render().
-## void fill()
-Turn all pixels on.
-## void clear()
-Turn all pixels off.
-## void render()
-Draw the contents of memory buffer. Low level graphics operations don't write directly to the screen, but to a buffer. render() must be called to display the buffer.
+## void setDisplayColumn(byte pos, byte val)
+Set the column at <position> to <8 bit value>. Low bits are at the top, high bits at the bottom.
+## void drawImage(*source_image, width, height, x, y, offset)
+bit blit from memory to the display
+
 ***
