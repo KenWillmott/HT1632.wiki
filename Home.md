@@ -61,7 +61,7 @@ Print a character to one of the four line positions
 ## void printString(const char* str)
 Print a standard null terminated C string to the display. Calls render().
 ## void printNum(long val, byte base, bool leading)
-Print the number given by value **val**, right justified. Print a minus sign if the number is negative. Numeric base given by **base**, but bases over 10 are not yet supported. leading zeroes are printed if leading is true. Calls render().
+Print the number given by value **val**, right justified. Print a minus sign if the number is negative. Numeric base given by **base**, digits over 9 are printed as A,B,C... leading zeroes are printed if leading is true. Calls render().
 ## void setDisplayColumn(byte pos, byte val)
 Set the column at position **pos** to 8 bit value **val**. Low bits are at the top, high bits at the bottom.
 ## void drawImage(*source_image, width, height, x, y, offset)
